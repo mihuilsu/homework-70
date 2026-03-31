@@ -1,0 +1,42 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<section class="hero">
+  <h1 class="hero__title">Express + Mongoose ODM</h1>
+  <p class="hero__subtitle">
+    A schema-driven Node.js server with Passport authentication and MongoDB Atlas,
+    refactored from the raw MongoDB driver to Mongoose.
+  </p>
+  <% if (user) { %>
+    <a href="/data" class="btn btn--primary">View Data →</a>
+  <% } else { %>
+    <div class="hero__actions">
+      <a href="/login"    class="btn btn--primary">Login</a>
+      <a href="/register" class="btn btn--outline">Register</a>
+    </div>
+  <% } %>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-card__icon">📐</div>
+    <h3>Schema Validation</h3>
+    <p>Mongoose schemas enforce required fields, type casting, and custom validators before data ever reaches MongoDB.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card__icon">🪝</div>
+    <h3>Middleware Hooks</h3>
+    <p>Pre/post hooks run async logic around saves and queries — password hashing, auditing, cascades, and more.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card__icon">🔮</div>
+    <h3>Virtuals & Methods</h3>
+    <p>Computed properties and reusable helpers live on the schema — keeping business logic close to the data.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card__icon">⚡</div>
+    <h3>Query Builder</h3>
+    <p>Chainable, readable queries with automatic ObjectId casting, lean() optimisation, and field projection.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

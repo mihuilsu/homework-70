@@ -1,0 +1,87 @@
+<%- include('partials/header', { title: item.title }) %>
+
+<div class="page-header">
+  <a href="/data" class="btn btn--outline btn--sm">← Back to Data</a>
+  <div style="display:flex;gap:.75rem;">
+    <a href="/items/<%= item._id %>/edit" class="btn btn--primary btn--sm">✏️ Edit</a>
+  </div>
+</div>
+
+<div class="item-detail">
+  <div class="item-detail__meta">
+    <span class="badge badge--category"><%= item.category %></span>
+    <% if (!item.isPublished) { %>
+      <span class="badge" style="background:rgba(255,92,92,.15);color:#ff8a8a;border:1px solid rgba(255,92,92,.3);">draft</span>
+    <% } %>
+    <span class="item-detail__date">
+      <%= new Date(item.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+    </span>
+  </div>
+
+  <h1 class="item-detail__title"><%= item.title %></h1>
+  <p class="item-detail__description"><%= item.description || 'No description provided.' %></p>
+
+  <% if (item.tags && item.tags.length) { %>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem;">
+      <% item.tags.forEach(tag => { %>
+        <span class="badge badge--category">#<%= tag %></span>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <%# ── Mongoose virtual demo ──────────────────────────────────────────────── %>
+  <div class="info-banner" style="margin-top:1rem;">
+    <div class="info-banner__icon">🔮</div>
+    <div>
+      <strong>Virtual — <code>item.excerpt</code>:</strong><br/>
+      <%= item.excerpt %>
+    </div>
+  </div>
+
+  <div class="item-detail__footer">
+    <span>✍️ <strong><%= item.author %></strong></span>
+    <span>Published: <strong><%= item.isPublished ? 'Yes' : 'No (draft)' %></strong></span>
+    <span class="item-detail__id">MongoDB ID: <code><%= item._id %></code></span>
+  </div>
+</div>
+
+<%# ── replaceOne form ─────────────────────────────────────────────────────── %>
+<div class="item-detail" style="margin-top:1.5rem;">
+  <h3 style="margin-bottom:.25rem;font-size:1rem;">🔁 replaceOne</h3>
+  <p style="font-size:.8rem;color:var(--color-text-muted);margin-bottom:1rem;">
+    Fully replaces this document (all fields not included are removed).
+  </p>
+  <form method="POST" action="/items/<%= item._id %>/replace" class="auth-form">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" value="<%= item.title %>" required />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" name="description" value="<%= item.description %>" />
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <input type="text" name="category" value="<%= item.category %>" />
+    </div>
+    <div class="form-group">
+      <label>Author</label>
+      <input type="text" name="author" value="<%= item.author %>" />
+    </div>
+    <button type="submit" class="btn btn--outline">Replace Document</button>
+  </form>
+</div>
+
+<%# ── togglePublished (instance method demo) ─────────────────────────────── %>
+<div class="item-detail" style="margin-top:1.5rem;">
+  <h3 style="margin-bottom:.25rem;font-size:1rem;">🪝 Instance Method — <code>togglePublished()</code></h3>
+  <p style="font-size:.8rem;color:var(--color-text-muted);margin-bottom:1rem;">
+    Calls <code>item.togglePublished()</code> defined on the Mongoose schema. Currently:
+    <strong><%= item.isPublished ? 'Published ✅' : 'Draft 🙈' %></strong>
+  </p>
+  <form method="POST" action="/items/<%= item._id %>/toggle">
+    <button class="btn btn--outline btn--sm">Toggle Published State</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Bulk Insert' }) %>
+
+<div class="auth-wrapper">
+  <div class="auth-card" style="max-width:580px;">
+    <h2 class="auth-card__title">📋 Bulk Insert</h2>
+    <p class="auth-card__subtitle">
+      Inserts multiple documents via <code>Item.insertMany()</code> with
+      <code>{ ordered: false }</code> — failures don't abort the whole batch.
+    </p>
+
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
+    <% if (result) { %>
+      <div class="alert alert--success">✅ <%= result %></div>
+    <% } %>
+
+    <form method="POST" action="/items/bulk" class="auth-form">
+      <div class="form-group">
+        <label>JSON Array of Documents</label>
+        <textarea
+          name="json"
+          rows="10"
+          class="textarea-mono"
+          placeholder='[
+  { "title": "Doc 1", "category": "Backend",  "author": "you", "tags": ["node"] },
+  { "title": "Doc 2", "category": "Database", "author": "you", "tags": ["mongo"] }
+]'
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Insert Many</button>
+    </form>
+
+    <p class="auth-card__footer"><a href="/data">← Back to Data</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

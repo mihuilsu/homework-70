@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: 'Add Item' }) %>
+
+<div class="auth-wrapper">
+  <div class="auth-card" style="max-width:520px;">
+    <h2 class="auth-card__title">➕ Add Item</h2>
+    <p class="auth-card__subtitle">
+      Inserts a single document via <code>Item.create()</code> — Mongoose validates
+      the schema before any write reaches MongoDB.
+    </p>
+
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/items" class="auth-form">
+      <div class="form-group">
+        <label>Title <span style="color:var(--color-danger)">*</span></label>
+        <input type="text" name="title" placeholder="Item title" required maxlength="120" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" name="description" placeholder="Short description" maxlength="1000" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" name="category" placeholder="e.g. Backend" />
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text" name="author" placeholder="Author name" />
+      </div>
+      <div class="form-group">
+        <label>Tags <span class="hint">(comma-separated)</span></label>
+        <input type="text" name="tags" placeholder="mongoose, schema, odm" />
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Insert Document</button>
+    </form>
+
+    <p class="auth-card__footer"><a href="/data">← Back to Data</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
